@@ -43,7 +43,7 @@
             </div>
             <input type="button" value="Calcular suma"   style="background-color: green; color: white;" onclick="calcularSuma()">
             <input type="button" value="Calcular resta"  style="background-color: red;   color: white;" onclick="calcularResta()">
-            <input type="button" value="Calcular producto" style="background-color: #4d79ff; color: white;" onclick="calcularProducto()">
+            <input type="button" value="Calcular cociente" style="background-color: #ffaa00; color: white;" onclick="calcularCociente()">
         </form>
 
         <div id="resultado"></div>
@@ -79,13 +79,19 @@ function calcularResta() {
         document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
     }
 }
-function calcularProducto() {
+function calcularCociente() {
     var num1 = parseFloat(document.getElementById("num1").value);
     var num2 = parseFloat(document.getElementById("num2").value);
     
     if (!isNaN(num1) && !isNaN(num2)) {
         var producto = num1 * num2;
         document.getElementById("resultado").innerHTML = "El resultado del producto es: " + producto;
+        if (num2 === 0) {
+            document.getElementById("resultado").innerHTML = "Error: No se puede dividir por cero";
+        } else {
+            var cociente = num1 / num2;
+            document.getElementById("resultado").innerHTML = "El resultado del cociente es: " + cociente;
+        }
     } else {
         document.getElementById("resultado").innerHTML = "Por favor, ingrese dos números válidos.";
     }
